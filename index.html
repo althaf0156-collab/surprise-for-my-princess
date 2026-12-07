@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Najwa 💗</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:20px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#ffd6e7,#fff0f6,#f8c5dc);
+ font-family:Georgia,serif;color:#a64d79;
+ text-align:center;overflow-x:hidden
+}
+.card{
+ max-width:480px;width:100%;padding:35px 22px;
+ background:#ffffffdf;border:2px solid #f3b3ce;
+ border-radius:28px;box-shadow:0 12px 35px #bd668c30;
+ position:relative;z-index:2
+}
+h1{font-size:40px;color:#d65d91}
+p{line-height:1.9}
+button{
+ border:0;border-radius:25px;padding:14px 22px;
+ margin:7px;background:#e879a5;color:white;
+ cursor:pointer;font-size:15px
+}
+button:hover{background:#c94f83}
+#hasil{
+ display:none;background:#fff0f6;
+ border-radius:20px;padding:20px;
+ margin-top:20px;line-height:1.9
+}
+.heart{
+ position:fixed;bottom:-30px;
+ animation:naik 6s linear forwards;
+ pointer-events:none
+}
+@keyframes naik{
+ to{transform:translateY(-110vh);opacity:0}
+}
+</style>
+</head>
+<body>
+<div class="card">
+ <div style="font-size:40px">🌷 💗 🌷</div>
+ <p>A LITTLE SURPRISE FOR</p>
+ <h1>Najwa ♡</h1>
+ <p>Najwa Fuadatul Ulaa</p>
+ <p>
+ Ada seseorang yang ingin menyampaikan
+ sesuatu yang spesial untukmu...
+ </p>
+ <button onclick="surat()">💌 Buka Surat</button>
+ <button onclick="hadiah()">🎁 Kejutan</button>
+ <div id="hasil"></div>
+ <p style="color:#ce82a4">Made with love ♡</p>
+</div>
+<script>
+function tampil(teks){
+ let box=document.getElementById("hasil");
+ box.style.display="block";
+ box.innerHTML=teks;
+}
+function surat(){
+ tampil(`
+ <h2>Dear Najwa 💌</h2>
+ <p>Terima kasih sudah menjadi seseorang
+ yang begitu istimewa.</p>
+ <p>Semoga setiap harimu dipenuhi
+ kebahagiaan, senyuman, dan hal-hal baik.</p>
+ <p>Aku berharap kamu selalu bahagia.
+ Jangan lupa tersenyum, ya! ❤️</p>
+ <h3>With Love ♡</h3>🌷
+ `);
+}
+function hadiah(){
+ tampil(`
+ <h2>Surprise! 🎁</h2>
+ <p>Untuk Najwa, seseorang yang spesial.</p>
+ <h2 style="color:#d65d91">
+ You deserve all the happiness! 💗
+ </h2>
+ 🌸💕🌸
+ `);
+}
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";
+ h.textContent=["💗","💕","🌸","♡"][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize="22px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},500);
+</script>
+</body>
+</html>
