@@ -4,93 +4,249 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For Najwa 💗</title>
+
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  padding: 20px;
-  display: grid;
-  place-items: center;
+  margin:0;
+  min-height:100vh;
+  padding:25px 15px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffd6e7,#fff0f6,#f8c5dc);
+  font-family:Georgia,serif;
+  color:#a64d79;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+.card {
+  width:100%;
+  max-width:460px;
+  padding:30px 20px;
+  background:#ffffffdf;
+  border:2px solid #f3b3ce;
+  border-radius:25px;
+  box-shadow:0 12px 35px #bd668c30;
+  position:relative;
+  z-index:2;
+}
+
+h1 {
+  color:#d65d91;
+  font-size:38px;
+}
+
+button {
+  background:#e89ac3;
+  color:white;
+  border:0;
+  padding:13px 25px;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+button:hover {
+  background:#c94f89;
+  transform:scale(1.05);
+}
+
+/* AMPlOP 3D */
+.scene {
+  width:260px;
+  height:190px;
+  margin:55px auto 15px;
+  position:relative;
+  perspective:1000px;
+}
+
+.envelope {
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:145px;
+  background:#f5a9c7;
+  border-radius:5px;
+  z-index:3;
+  box-shadow:0 8px 20px #bd668c35;
+}
+
+.envelope:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#ec8eb6;
+  clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%);
+  border-radius:5px;
+  z-index:4;
+}
+
+.flap {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100px;
+  background:#f8b8d1;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;
+  transition:transform 1s ease;
+  z-index:5;
+}
+
+.seal {
+  position:absolute;
+  top:53px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:30px;
+  z-index:6;
+  transition:opacity .3s;
+}
+
+.letter {
+  position:absolute;
+  bottom:10px;
+  left:10px;
+  width:240px;
+  height:135px;
+  padding:12px;
+  background:#fffafc;
+  border:1px solid #f2bfd2;
+  border-radius:8px;
+  z-index:2;
+  overflow:hidden;
+  transition:transform 1.5s ease, height 1s ease;
+}
+
+.letter h2 {
+  font-size:17px;
+  margin:5px;
+}
+
+.letter p {
+  font-size:12px;
+  line-height:1.6;
+}
+
+.scene.open .flap {
+  transform:rotateX(180deg);
+  z-index:1;
+}
+
+.scene.open .seal {
+  opacity:0;
+}
+
+.scene.open .letter {
+  height:220px;
+  transform:translateY(-115px);
+  transition-delay:.7s;
+}
+
+.letter-content {
+  opacity:0;
+  transition:opacity 1.5s ease;
+  transition-delay:1.8s;
+}
+
+.scene.open .letter-content {
+  opacity:1;
+}
+
+.hati {
+  position:fixed;
+  bottom:-30px;
+  animation:naik 6s linear forwards;
+  pointer-events:none;
+  z-index:1;
+}
+
+@keyframes naik {
+  to {
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+.footer {
+  font-size:13px;
+  margin-top:30px;
 }
 </style>
 </head>
+
 <body>
+
 <div class="card">
- <div style="font-size:40px">🌷 💗 🌷</div>
- <p>A LITTLE SURPRISE FOR</p>
- <h1>Najwa ♡</h1>
- <p>Najwa Fuadatul Ulaa</p>
- <p>
- Ada seseorang yang ingin menyampaikan
- sesuatu yang spesial untukmu...
- </p>
- <button onclick="surat()">💌 Buka Surat</button>
- <button onclick="hadiah()">🎁 Kejutan</button>
- <div id="hasil"></div>
- <p style="color:#ce82a4">Made with love ♡</p>
-</div>
-<script>
-function tampil(teks){
- let box=document.getElementById("hasil");
- box.style.display="block";
- box.innerHTML=teks;
-}
-function surat() {
-  const box = document.getElementById("hasil");
-  box.style.display = "block";
 
-  box.innerHTML = `
-    <h2>💌 A Special Letter</h2>
-    <p>Untuk Najwa Fuadatul Ulaa</p>
+  <div style="font-size:35px">🌷 💗 🌷</div>
 
-    <div class="envelope-wrap" onclick="bukaAmplop()">
-      <div class="envelope" id="amplop">
-        <div class="letter">
-          <h3>Dear Najwa ♡</h3>
-          <p>Terima kasih sudah menjadi seseorang yang istimewa.</p>
-          <p>Semoga setiap harimu dipenuhi kebahagiaan dan senyuman.</p>
-          <h3>With Love 💗</h3>
-        </div>
+  <p>A LITTLE SURPRISE FOR</p>
+
+  <h1>Najwa ♡</h1>
+
+  <p>Najwa Fuadatul Ulaa</p>
+
+  <p>Ada sesuatu yang spesial ingin kusampaikan untukmu...</p>
+
+  <div class="scene" id="scene">
+
+    <div class="letter">
+      <div class="letter-content">
+        <h2>💌 A Special Letter</h2>
+        <p>Untuk Najwa Fuadatul Ulaa ♡</p>
+        <p>
+          Terima kasih telah menjadi seseorang
+          yang istimewa.
+        </p>
+        <p>
+          Semoga setiap harimu dipenuhi
+          kebahagiaan, senyuman, dan hal-hal indah.
+        </p>
+        <h2>Keep Smiling! 💗</h2>
       </div>
     </div>
 
-    <p id="petunjuk">Sentuh amplop untuk membuka surat ♡</p>
-  `;
+    <div class="envelope">
+      <div class="flap"></div>
+      <div class="seal">💗</div>
+    </div>
+
+  </div>
+
+  <button id="openBtn" onclick="bukaSurat()">
+    💌 Buka Amplop
+  </button>
+
+  <p class="footer">Made with love for Najwa ♡</p>
+
+</div>
+
+<script>
+function bukaSurat() {
+  document.getElementById("scene").classList.add("open");
+
+  document.getElementById("openBtn").style.display="none";
 }
 
-function bukaAmplop() {
-  const amplop = document.getElementById("amplop");
+// Hati melayang
+setInterval(() => {
+  const hati=document.createElement("div");
+  hati.className="hati";
+  hati.innerHTML="💗";
+  hati.style.left=Math.random()*100+"vw";
+  hati.style.fontSize=(15+Math.random()*20)+"px";
 
-  if (amplop.classList.contains("open")) return;
+  document.body.appendChild(hati);
 
-  amplop.classList.add("open");
-
-  document.getElementById("petunjuk").innerText =
-    "A little letter, made with love 💗";
-}
-function hadiah(){
- tampil(`
- <h2>Surprise! 🎁</h2>
- <p>Untuk Najwa, seseorang yang spesial.</p>
- <h2 style="color:#d65d91">
- You deserve all the happiness! 💗
- </h2>
- 🌸💕🌸
- `);
-}
-setInterval(()=>{
- let h=document.createElement("div");
- h.className="heart";
- h.textContent=["💗","💕","🌸","♡"][Math.floor(Math.random()*4)];
- h.style.left=Math.random()*100+"vw";
- h.style.fontSize="22px";
- document.body.appendChild(h);
- setTimeout(()=>h.remove(),6000);
-},500);
+  setTimeout(()=>hati.remove(),6000);
+},700);
 </script>
+
 </body>
 </html>
